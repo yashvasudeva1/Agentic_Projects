@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Frontend / Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Generated datasets, runtime uploads & local artifacts
+data/
+data_combined/
+uploads/
+.impeccable/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
