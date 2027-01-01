@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather and crop decisions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="sr" data-t="Weather and crop decisions">Weather and crop decisions</h1>
+  <header>
+    <button type="button" id="change" aria-expanded="true" aria-controls="picker" disabled><span id="picker-title" data-t="Choose place and crop">Choose place and crop</span></button>
+    <div id="lang" class="segmented choices" role="group" aria-label="Language / भाषा">
+      <label><input type="radio" name="lang" value="en" checked><span>English</span></label>
+      <label><input type="radio" name="lang" value="hi"><span lang="hi">हिन्दी</span></label>
+    </div>
+  </header>
+  <main>
+      <section id="picker" class="card">
+        <form id="form" autocomplete="off">
+          <div class="field">
+          <label for="query" data-t="Where is the farm?">Where is the farm?</label>
+          <div class="search">
+            <input id="query" data-tp="Town, or 31.10, 77.17" placeholder="Town, or 31.10, 77.17" required minlength="2">
+            <button type="button" id="search" data-t="Find">Find</button>
+          </div>
+          <div id="places" class="places" aria-live="polite"></div>
+
+          </div>
+          <div class="field">
+          <label for="crop" data-t="Crop">Crop</label>
+          <div class="combo">
+            <input id="crop" role="combobox" aria-autocomplete="both" aria-expanded="false" aria-controls="crop-list"
+              data-tp="Start typing a crop" placeholder="Start typing a crop" maxlength="40">
+            <ul id="crop-list" role="listbox" hidden></ul>
+          </div>
+          </div>
+          <div class="field">
+          <label for="rain_24h" data-t="Rain in the last 24 hours (mm)">Rain in the last 24 hours (mm)</label>
+          <input type="number" id="rain_24h" min="0" max="1000" step="any" inputmode="decimal"
+            data-tp="Leave empty if not known" placeholder="Leave empty if not known">
+          </div>
+          <fieldset id="stage-box"><legend data-t="Growth stage">Growth stage</legend><div id="stage" class="choices"></div></fieldset>
+
+          <fieldset id="new-crop" hidden>
+            <legend data-t="New crop">New crop</legend>
+            <p class="muted" data-t="These limits decide the warnings. Change them if you know better.">These limits decide the warnings. Change them if you know better.</p>
+            <div class="limits">
+              <label><span data-t="Too hot at °C">Too hot at °C</span><input type="number" id="crop_heat" value="32" step="0.5"></label>
+              <label><span data-t="Frost harm at °C">Frost harm at °C</span><input type="number" id="crop_frost" value="2" step="0.5"></label>
+              <label><span data-t="Disease above % humidity">Disease above % humidity</span><input type="number" id="crop_humid" value="85"></label>
+            </div>
+          </fieldset>
+
+          <details id="advanced" class="more">
+            <summary data-t="Advanced: for a more accurate result">Advanced: for a more accurate result</summary>
+            <div class="stack">
+              <fieldset><legend data-t="Grown in">Grown in</legend>
+                <div class="choices">
+                  <label><input type="radio" name="protected" value="" checked><span data-t="Open field">Open field</span></label>
+                  <label><input type="radio" name="protected" value="1"><span data-t="Polyhouse or tunnel">Polyhouse or tunnel</span></label>
+                </div>
+              </fieldset>
+              <label><span data-t="Farm height in metres">Farm height in metres</span>
+                <input type="number" id="height_m" min="-400" max="6000" data-tp="Estimated if left empty" placeholder="Estimated if left empty"></label>
+              <label><span data-t="Last irrigation">Last irrigation</span><input type="date" id="last_irrigation"></label>
+              <label><span data-t="Last spray">Last spray</span><input type="date" id="last_spray"></label>
+              <label><span data-t="Spray lockout ends">Spray lockout ends</span><input type="date" id="lockout_end"></label>
+              <div class="choices"><label><input type="checkbox" id="open_issue"><span data-t="A pest or disease issue is open">A pest or disease issue is open</span></label></div>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button id="go" class="primary" disabled data-t="Show outlook">Show outlook</button>
+            <p id="hint" class="muted">Choose a place first.</p>
+          </div>
+        </form>
+      </section>
+      <p id="status" role="status"></p>
+      <p id="stale" role="status" hidden data-t="You changed the form. Press &quot;Show outlook&quot; to update these results.">You changed the form. Press "Show outlook" to update these results.</p>
+      <div id="results" class="board"></div>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

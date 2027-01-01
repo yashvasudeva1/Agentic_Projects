@@ -1,0 +1,6 @@
+.env
+cache
+custom_crops.json
+__pycache__
+test_app.py
+.venv
